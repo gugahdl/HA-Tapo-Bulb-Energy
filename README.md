@@ -39,7 +39,7 @@ This integration doesn't reimplement a device protocol or add new network connec
 ### Manual
 
 1. Download the latest release (or clone this repo)
-2. Copy all files into `config/custom_components/tapo_bulb_energy/`
+2. Copy the `custom_components/tapo_bulb_energy/` folder into your Home Assistant `config/custom_components/` folder
 3. Restart Home Assistant
 
 ## Configuration
@@ -81,10 +81,8 @@ The bulb has no power meter: these values are the firmware's own estimates. Ther
 Contributions welcome — these are known gaps, not blockers for normal use:
 
 - [ ] `diagnostics.py` for one-click debug info export from the UI
-- [ ] Automated tests (`pytest-homeassistant-custom-component`)
 - [ ] Auto-remove/notify when the linked TP-Link device or entry is deleted
 - [ ] Add GitHub repository topics (e.g. `home-assistant`, `hacs`, `tplink`, `tapo`) — required for HACS default-store eligibility
-- [ ] Submit the integration icon to [home-assistant/brands](https://github.com/home-assistant/brands) for the default icon set — also required for HACS default-store eligibility
 - [ ] Additional language translations beyond en/pt-BR
 
 ## License
