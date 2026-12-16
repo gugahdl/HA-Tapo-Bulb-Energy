@@ -39,10 +39,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      # The "topics" check needs the GitHub repository topics to be set (a
-      # repository setting, not code). Drop continue-on-error once they are:
-      # the HACS default store requires this job to pass with no ignores.
+      # The HACS default store requires this job to pass with no ignores.
       - uses: hacs/action@main
-        continue-on-error: true
         with:
           category: integration
