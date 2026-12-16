@@ -4,8 +4,6 @@ on:
   push:
     branches: [main]
   pull_request:
-  schedule:
-    - cron: "0 0 * * 0"
   workflow_dispatch:
 
 jobs:
@@ -22,6 +20,28 @@ jobs:
           mkdir -p custom_components/tapo_bulb_energy
           mv __init__.py config_flow.py const.py manifest.json sensor.py icon.png strings.json translations custom_components/tapo_bulb_energy/
       - uses: home-assistant/actions/hassfest@master
+
+  tests:
+    name: Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Install test dependencies
+        run: pip install pytest-homeassistant-custom-component==0.13.375 python-kasa==0.13.0 ha-ffmpeg
+      # The test harness ships its own testing_config/custom_components
+      # package, which shadows one in this repo, so stage the integration there.
+      - name: Stage integration for the test harness
+        run: |
+          DEST=$(python -c "import os, pytest_homeassistant_custom_component as p; print(os.path.join(os.path.dirname(p.__file__), 'testing_config', 'custom_components', 'tapo_bulb_energy'))")
+          mkdir -p "$DEST"
+          cp -r __init__.py config_flow.py const.py manifest.json sensor.py strings.json translations "$DEST"/
+      # --rootdir=tests: the repo root holds the integration's __init__.py,
+      # which pytest would otherwise try to import as a package.
+      - name: Run tests
+        run: pytest -q -p no:cacheprovider -o asyncio_mode=auto --rootdir=tests tests
 
   hacs:
     name: HACS
