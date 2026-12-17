@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gugahdl/HA-Tapo-Bulb-Energy/main/custom_components/tapo_bulb_energy/brand/dark_logo@2x.png">
+    <img alt="Tapo Bulb Energy" src="https://raw.githubusercontent.com/gugahdl/HA-Tapo-Bulb-Energy/main/custom_components/tapo_bulb_energy/brand/logo@2x.png" width="360">
+  </picture>
+</p>
+
 # Tapo Bulb Energy
 
 [![Validate](https://github.com/gugahdl/HA-Tapo-Bulb-Energy/actions/workflows/validate.yml/badge.svg)](https://github.com/gugahdl/HA-Tapo-Bulb-Energy/actions/workflows/validate.yml)
@@ -5,6 +12,8 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 A Home Assistant custom integration that adds energy and on-time usage sensors for **TP-Link Tapo smart bulbs** (built and tested on the **L530E**), filling a gap left by the built-in TP-Link integration.
+
+> 🇧🇷 **Português:** integração para o Home Assistant que cria sensores de energia e de tempo ligado para lâmpadas **TP-Link Tapo** (testada na **L530E**). Ela lê os dados de uso que a integração TP-Link nativa já busca, sem conexão extra nem senha. Instale pelo HACS, adicione **Tapo Bulb Energy** em **Configurações → Dispositivos e serviços** e escolha a lâmpada. A interface está em português.
 
 ## Why does this exist?
 
@@ -39,7 +48,7 @@ This integration doesn't reimplement a device protocol or add new network connec
 ### Manual
 
 1. Download the latest release (or clone this repo)
-2. Copy all files into `config/custom_components/tapo_bulb_energy/`
+2. Copy the `custom_components/tapo_bulb_energy/` folder into your Home Assistant `config/custom_components/` folder
 3. Restart Home Assistant
 
 ## Configuration
@@ -81,10 +90,8 @@ The bulb has no power meter: these values are the firmware's own estimates. Ther
 Contributions welcome — these are known gaps, not blockers for normal use:
 
 - [ ] `diagnostics.py` for one-click debug info export from the UI
-- [ ] Automated tests (`pytest-homeassistant-custom-component`)
 - [ ] Auto-remove/notify when the linked TP-Link device or entry is deleted
 - [ ] Add GitHub repository topics (e.g. `home-assistant`, `hacs`, `tplink`, `tapo`) — required for HACS default-store eligibility
-- [ ] Submit the integration icon to [home-assistant/brands](https://github.com/home-assistant/brands) for the default icon set — also required for HACS default-store eligibility
 - [ ] Additional language translations beyond en/pt-BR
 
 ## License

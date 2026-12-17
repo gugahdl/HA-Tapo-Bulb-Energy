@@ -1,6 +1,7 @@
 {
   "domain": "tapo_bulb_energy",
   "name": "Tapo Bulb Energy",
+  "categories": ["energy.meters_monitoring", "lighting.bulbs_lamps"],
   "codeowners": ["@gugahdl"],
   "config_flow": true,
   "dependencies": ["tplink"],
